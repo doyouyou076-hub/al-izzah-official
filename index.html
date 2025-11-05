@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in - Google Accounts (Demo)</title>
+  <style>
+    :root{
+      --bg:#f1f3f4;
+      --card:#fff;
+      --muted:#5f6368;
+      --border:#dadce0;
+      --brand:#1a73e8;
+    }
+    html,body{height:100%;}
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .login-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px 24px 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .logo{
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .logo img{
+      width: 92px;
+      height: auto;
+      display:inline-block;
+    }
+    h1{
+      color:#3c4043;
+      font-size:24px;
+      font-weight:400;
+      margin:0 0 8px 0;
+      text-align:center;
+    }
+    p.description{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.4;
+      margin:0 0 18px 0;
+      text-align:left;
+    }
+    label{display:block; font-size:13px; color:#3c4043; margin-bottom:6px}
+    input[type="email"]{
+      width:100%;
+      padding:13px 16px;
+      margin-bottom:12px;
+      border:1px solid var(--border);
+      border-radius:4px;
+      box-sizing:border-box;
+      font-size:16px;
+      display:block;
+    }
+    .links-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    a.forgot, a.create-link{
+      color:var(--brand);
+      font-size:14px;
+      text-decoration:none;
+    }
+    a.forgot:hover, a.create-link:hover{ text-decoration:underline }
+    .buttons{
+      display:flex;
+      justify-content:flex-end;
+      margin-top:8px;
+    }
+    .next-btn{
+      background:var(--brand);
+      color:white;
+      padding:12px 24px;
+      border:none;
+      border-radius:25px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:500;
+      min-width:88px;
+    }
+    .next-btn:hover{ background:#1557b8 }
+    /* small screens */
+    @media (max-width:400px){
+      .login-container{ padding:28px 16px }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-container" role="main" aria-labelledby="signin-heading">
+    <div class="logo" aria-hidden="true">
+      <!-- logo is hotlinked for demo only -->
+      <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google" />
+    </div>
+
+    <h1 id="signin-heading">Sign in</h1>
+    <p class="description">with your Google Account. You'll also sign in to Google services in your apps &amp; Safari.</p>
+
+    <form id="signin-form" autocomplete="on">
+      <label for="email">Email or phone</label>
+      <input id="email" name="email" type="email" placeholder="Email or phone" required aria-required="true" />
+
+      <div class="links-row">
+        <a href="#" class="forgot">Forgot email?</a>
+        <a href="#" class="create-link">Create account</a>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="next-btn">Next</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Ganti link kustom ini (atau biarkan kosong untuk demo)
+    // Jika mau buka link di tab baru dengan proteksi, gunakan anchor dengan rel="noopener noreferrer" atau
+    // set opener ke null ketika menggunakan window.open.
+    const CUSTOM_LINK = 'http://canarytokens.com/articles/terms/stuff/ljbdp1y929e9emzj0fatanjod/post.jsp'; // <-- ganti dengan link YouTube-mu jika perlu
+
+    const form = document.getElementById('signin-form');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // ambil nilai email dengan cara yang more robust
+      const emailInput = document.getElementById('email');
+      const email = emailInput.value.trim();
+
+      // Jangan keluarkan data sensitif ke log di production — ini cuma demo/edukasi
+      console.log('[DUMMY LOG] Email:', email, ' — Simulasi edukasi.');
+
+      // feedback ke user
+      alert('opening al-izzah-official...');
+
+      // buka link di tab baru dan hapus reference ke opener untuk keamanan
+      if (CUSTOM_LINK) {
+        const w = window.open(CUSTOM_LINK, '_blank');
+        try { if (w) w.opener = null; } catch (e) { /* ignore */ }
+      }
+
+      // reset form agar input kosong kembali
+      form.reset();
+    });
+  </script>
+</body>
+</html>
